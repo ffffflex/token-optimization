@@ -1,0 +1,280 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "trials": 18,
+  "scenarios": {
+    "A": {
+      "baseline": {
+        "count": 3,
+        "quality_pass": 3,
+        "input_tokens": {
+          "median": 63051,
+          "min": 62998,
+          "max": 84032
+        },
+        "output_tokens": {
+          "median": 312,
+          "min": 304,
+          "max": 312
+        },
+        "cached_input_tokens": {
+          "median": 52864,
+          "min": 52864,
+          "max": 73728
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "total": {
+          "median": 63363,
+          "min": 63302,
+          "max": 84344
+        },
+        "seconds": {
+          "median": 15.234,
+          "min": 13.758,
+          "max": 19.086
+        },
+        "tools": {
+          "median": 2,
+          "min": 2,
+          "max": 3
+        },
+        "read_calls": {
+          "median": 2,
+          "min": 2,
+          "max": 3
+        }
+      },
+      "optimized": {
+        "count": 3,
+        "quality_pass": 3,
+        "input_tokens": {
+          "median": 86335,
+          "min": 86156,
+          "max": 87751
+        },
+        "output_tokens": {
+          "median": 303,
+          "min": 302,
+          "max": 353
+        },
+        "cached_input_tokens": {
+          "median": 75520,
+          "min": 65536,
+          "max": 76544
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "total": {
+          "median": 86638,
+          "min": 86458,
+          "max": 88104
+        },
+        "seconds": {
+          "median": 15.185,
+          "min": 13.796,
+          "max": 17.652
+        },
+        "tools": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        },
+        "read_calls": {
+          "median": 3,
+          "min": 3,
+          "max": 3
+        }
+      },
+      "total_delta_percent": 36.73279358616228
+    },
+    "B": {
+      "baseline": {
+        "count": 3,
+        "quality_pass": 3,
+        "input_tokens": {
+          "median": 116853,
+          "min": 84529,
+          "max": 140218
+        },
+        "output_tokens": {
+          "median": 389,
+          "min": 274,
+          "max": 587
+        },
+        "cached_input_tokens": {
+          "median": 103552,
+          "min": 64256,
+          "max": 126720
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "total": {
+          "median": 117242,
+          "min": 84803,
+          "max": 140805
+        },
+        "seconds": {
+          "median": 22.544,
+          "min": 14.482,
+          "max": 27.424
+        },
+        "tools": {
+          "median": 5,
+          "min": 4,
+          "max": 7
+        },
+        "read_calls": {
+          "median": 3,
+          "min": 2,
+          "max": 5
+        }
+      },
+      "optimized": {
+        "count": 3,
+        "quality_pass": 3,
+        "input_tokens": {
+          "median": 130575,
+          "min": 109740,
+          "max": 133195
+        },
+        "output_tokens": {
+          "median": 359,
+          "min": 318,
+          "max": 470
+        },
+        "cached_input_tokens": {
+          "median": 108544,
+          "min": 98176,
+          "max": 110848
+        },
+        "reasoning_output_tokens": {
+          "median": 16,
+          "min": 10,
+          "max": 18
+        },
+        "total": {
+          "median": 130934,
+          "min": 110058,
+          "max": 133665
+        },
+        "seconds": {
+          "median": 17.542,
+          "min": 17.331,
+          "max": 21.253
+        },
+        "tools": {
+          "median": 6,
+          "min": 5,
+          "max": 7
+        },
+        "read_calls": {
+          "median": 3,
+          "min": 2,
+          "max": 4
+        }
+      },
+      "total_delta_percent": 11.67840876136539
+    },
+    "C": {
+      "baseline": {
+        "count": 3,
+        "quality_pass": 3,
+        "input_tokens": {
+          "median": 66808,
+          "min": 43558,
+          "max": 87129
+        },
+        "output_tokens": {
+          "median": 176,
+          "min": 102,
+          "max": 335
+        },
+        "cached_input_tokens": {
+          "median": 54656,
+          "min": 32000,
+          "max": 67328
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "total": {
+          "median": 66984,
+          "min": 43660,
+          "max": 87464
+        },
+        "seconds": {
+          "median": 14.762,
+          "min": 8.028,
+          "max": 16.017
+        },
+        "tools": {
+          "median": 2,
+          "min": 1,
+          "max": 3
+        },
+        "read_calls": {
+          "median": 1,
+          "min": 0,
+          "max": 3
+        }
+      },
+      "optimized": {
+        "count": 3,
+        "quality_pass": 3,
+        "input_tokens": {
+          "median": 64380,
+          "min": 44581,
+          "max": 64702
+        },
+        "output_tokens": {
+          "median": 184,
+          "min": 147,
+          "max": 203
+        },
+        "cached_input_tokens": {
+          "median": 43136,
+          "min": 32512,
+          "max": 53376
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "total": {
+          "median": 64564,
+          "min": 44728,
+          "max": 64905
+        },
+        "seconds": {
+          "median": 11.216,
+          "min": 10.515,
+          "max": 12.023
+        },
+        "tools": {
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "read_calls": {
+          "median": 1,
+          "min": 0,
+          "max": 1
+        }
+      },
+      "total_delta_percent": -3.6128030574465564
+    }
+  }
+}

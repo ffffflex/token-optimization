@@ -1,0 +1,50 @@
+name: Security review
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  secret-history:
+    name: Secret history
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan checked-out history without publishing findings
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          curl --fail --silent --show-error --location --retry 2 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            -o "$work/gitleaks.tar.gz"
+          printf '%s  %s\n' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' \
+            "$work/gitleaks.tar.gz" | sha256sum --check
+          tar -xOf "$work/gitleaks.tar.gz" gitleaks > "$work/gitleaks"
+          chmod 700 "$work/gitleaks"
+          printf '[extend]\nuseDefault = true\n' > "$work/rules.toml"
+          touch "$work/ignore"
+          opts=(--config "$work/rules.toml" --ignore-gitleaks-allow
+                --gitleaks-ignore-path "$work/ignore" --redact=100 --no-banner)
+          git log --all HEAD --format=%B -- > "$work/messages"
+          git for-each-ref --format='%(refname)' >> "$work/messages"
+          git for-each-ref --format='%(objecttype) %(objectname)' refs/tags |
+            while read -r type id; do
+              if [[ "$type" == tag ]]; then
+                git cat-file -p "$id" >> "$work/messages"
+              fi
+            done
+          if ! "$work/gitleaks" git "${opts[@]}" \
+             --log-opts='--all HEAD --full-history --diff-merges=separate --no-ext-diff --no-textconv --text' \
+             "$GITHUB_WORKSPACE" >/dev/null 2>&1 ||
+             ! "$work/gitleaks" stdin "${opts[@]}" < "$work/messages" >/dev/null 2>&1; then
+            echo '::error::History scan failed or found a potential secret. Investigate locally.'
+            exit 1
+          fi
